@@ -1,75 +1,42 @@
+import java.util.List;
 
 public class Main {
 
     public static void main(String[] args) {
+        Hospital hospital = new Hospital("City Hospital", "Astana", 500);
 
-        // Creating Patient objects
-        Patient patient1 = new Patient(
-                "Alex", 20, "Flu", 101);
+        hospital.addPerson(new Patient("Alex", 20, "Flu", 101));
+        hospital.addPerson(new Patient("John", 35, "Pneumonia", 102));
+        hospital.addPerson(new Patient("Aruzhan", 8, "Flu", 103));
+        hospital.addPerson(new Doctor("Dr. Smith", "Cardiology", 15, 201));
+        hospital.addPerson(new Doctor("Dr. Brown", "Neurology", 10, 202));
+        hospital.addPerson(new Nurse("Dana", "Emergency", 4, 301));
 
-        Patient patient2 = new Patient(
-                "John", 35, "Pneumonia", 102);
+        System.out.println(hospital);
 
-        // Creating MedicalProfessional objects
-        MedicalProfessional doctor1 = new MedicalProfessional(
-                "Dr. Smith", "Cardiology", 15, 201);
+        // Polymorphism: same call, different toString() for each class
+        print("ALL PEOPLE", hospital.getPeople());
+        print("SEARCH: 'dr'", hospital.searchByName("dr"));
+        print("PATIENTS AGED 18+", hospital.filterPatientsByMinAge(18));
+        print("STAFF WITH 10+ YEARS", hospital.filterStaffByMinExperience(10));
+        print("SORTED BY NAME", hospital.sortByName());
+        print("PATIENTS BY AGE", hospital.sortPatientsByAge());
+        print("STAFF BY EXPERIENCE", hospital.sortStaffByExperience());
 
-        MedicalProfessional doctor2 = new MedicalProfessional(
-                "Dr. Brown", "Neurology", 10, 202);
+        // equals() and hashCode()
+        Patient first = new Patient("Alex", 20, "Flu", 101);
+        Patient copy = new Patient("Alex", 20, "Flu", 101);
+        System.out.println("\n===== EQUALITY =====");
+        System.out.println("first == copy: " + (first == copy));
+        System.out.println("first.equals(copy): " + first.equals(copy));
+        System.out.println("Same hashCode: " + (first.hashCode() == copy.hashCode()));
+        System.out.println("Duplicate added: " + hospital.addPerson(copy));
+    }
 
-        // Creating Hospital objects
-        Hospital hospital1 = new Hospital(
-                "City Hospital", "Astana", 500);
-
-        Hospital hospital2 = new Hospital(
-                "Central Hospital", "Almaty", 300);
-
-        // Displaying patients
-        System.out.println("===== PATIENTS =====");
-        patient1.displayInfo();
-        System.out.println();
-        patient2.displayInfo();
-
-        // Displaying doctors
-        System.out.println("\n===== MEDICAL PROFESSIONALS =====");
-        doctor1.displayInfo();
-        System.out.println();
-        doctor2.displayInfo();
-
-        // Displaying hospitals
-        System.out.println("\n===== HOSPITALS =====");
-        hospital1.displayInfo();
-        System.out.println();
-        hospital2.displayInfo();
-
-        // Comparing patients by age
-        System.out.println("\n===== COMPARISONS =====");
-
-        if (patient1.getAge() > patient2.getAge()) {
-            System.out.println(patient1.getName() + " is older.");
-        } else if (patient1.getAge() < patient2.getAge()) {
-            System.out.println(patient2.getName() + " is older.");
-        } else {
-            System.out.println("Both patients are the same age.");
-        }
-
-        // Comparing doctors by experience
-        if (doctor1.getExperience() > doctor2.getExperience()) {
-            System.out.println(doctor1.getName()
-                    + " has more experience.");
-        } else {
-            System.out.println(doctor2.getName()
-                    + " has more experience.");
-        }
-
-        // Comparing hospitals by number of beds
-        if (hospital1.getNumberOfBeds()
-                > hospital2.getNumberOfBeds()) {
-            System.out.println(hospital1.getName()
-                    + " is larger by bed capacity.");
-        } else {
-            System.out.println(hospital2.getName()
-                    + " is larger by bed capacity.");
+    private static void print(String title, List<? extends Person> list) {
+        System.out.println("\n===== " + title + " =====");
+        for (Person p : list) {
+            System.out.println(p);
         }
     }
 }

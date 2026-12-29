@@ -1,21 +1,11 @@
-
-public class Patient {
-    private String name;
+public class Patient extends Person {
     private int age;
     private String diagnosis;
-    private int patientId;
 
-    // Constructor
     public Patient(String name, int age, String diagnosis, int patientId) {
-        this.name = name;
-        this.age = age;
+        super(patientId, name);
+        setAge(age);
         this.diagnosis = diagnosis;
-        this.patientId = patientId;
-    }
-
-    // Getters
-    public String getName() {
-        return name;
     }
 
     public int getAge() {
@@ -26,16 +16,10 @@ public class Patient {
         return diagnosis;
     }
 
-    public int getPatientId() {
-        return patientId;
-    }
-
-    // Setters
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public void setAge(int age) {
+        if (age < 0 || age > 130) {
+            throw new IllegalArgumentException("Invalid age: " + age);
+        }
         this.age = age;
     }
 
@@ -43,15 +27,13 @@ public class Patient {
         this.diagnosis = diagnosis;
     }
 
-    public void setPatientId(int patientId) {
-        this.patientId = patientId;
+    @Override
+    public String getRole() {
+        return "Patient";
     }
 
-    // Method
-    public void displayInfo() {
-        System.out.println("Patient: " + name);
-        System.out.println("Age: " + age);
-        System.out.println("Diagnosis: " + diagnosis);
-        System.out.println("Patient ID: " + patientId);
+    @Override
+    public String toString() {
+        return super.toString() + ", age=" + age + ", diagnosis=" + diagnosis;
     }
 }

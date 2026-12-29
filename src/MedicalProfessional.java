@@ -1,58 +1,40 @@
+import java.util.Objects;
 
-public class MedicalProfessional {
-    private String name;
-    private String specialization;
+public abstract class MedicalProfessional extends Person {
     private int experience;
-    private int employeeId;
 
-    // Constructor
-    public MedicalProfessional(String name, String specialization,
-                               int experience, int employeeId) {
-        this.name = name;
-        this.specialization = specialization;
-        this.experience = experience;
-        this.employeeId = employeeId;
-    }
-
-    // Getters
-    public String getName() {
-        return name;
-    }
-
-    public String getSpecialization() {
-        return specialization;
+    public MedicalProfessional(String name, int experience, int employeeId) {
+        super(employeeId, name);
+        setExperience(experience);
     }
 
     public int getExperience() {
         return experience;
     }
 
-    public int getEmployeeId() {
-        return employeeId;
-    }
-
-    // Setters
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setSpecialization(String specialization) {
-        this.specialization = specialization;
-    }
-
     public void setExperience(int experience) {
+        if (experience < 0) {
+            throw new IllegalArgumentException("Experience cannot be negative");
+        }
         this.experience = experience;
     }
 
-    public void setEmployeeId(int employeeId) {
-        this.employeeId = employeeId;
+    @Override
+    public String toString() {
+        return super.toString() + ", experience=" + experience + " years";
     }
 
-    // Method
-    public void displayInfo() {
-        System.out.println("Doctor: " + name);
-        System.out.println("Specialization: " + specialization);
-        System.out.println("Experience: " + experience + " years");
-        System.out.println("Employee ID: " + employeeId);
+    // Employee IDs are unique across all staff, so a Doctor and a Nurse
+    // with the same ID count as the same employee
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof MedicalProfessional)) return false;
+        return getId() == ((MedicalProfessional) o).getId();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId());
     }
 }
